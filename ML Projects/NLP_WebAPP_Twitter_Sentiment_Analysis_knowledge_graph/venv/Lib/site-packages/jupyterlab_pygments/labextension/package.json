@@ -28,12 +28,12 @@
     "url": "https://github.com/jupyterlab/jupyterlab_pygments.git"
   },
   "scripts": {
-    "build": "jlpm build:css && jlpm build:lib && jlpm build:labextension:dev",
-    "build:prod": "jlpm clean && jlpm build:css && jlpm build:lib && jlpm build:labextension",
-    "build:labextension": "jupyter labextension build .",
-    "build:labextension:dev": "jupyter labextension build --development True .",
-    "build:lib": "tsc",
-    "build:css": "python generate_css.py",
+    "build": "node init && jlpm build:css && jlpm build:lib && jlpm build:labextension:dev",
+    "build:prod": "node init && jlpm clean && jlpm build:css && jlpm build:lib && jlpm build:labextension",
+    "build:labextension": "node init && jupyter labextension build .",
+    "build:labextension:dev": "node init && jupyter labextension build --development True .",
+    "build:lib": "node init && tsc",
+    "build:css": "node init && python generate_css.py",
     "clean": "jlpm clean:lib",
     "clean:lib": "rimraf lib tsconfig.tsbuildinfo style/base.css",
     "clean:lintcache": "rimraf .eslintcache .stylelintcache",

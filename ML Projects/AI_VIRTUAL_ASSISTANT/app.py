@@ -2,6 +2,8 @@ from flask import Flask, render_template, request
 import openai
 
 
+import utils.transport
+import utils.session
 app = Flask(__name__)
 
 # Set up OpenAI API credentials
